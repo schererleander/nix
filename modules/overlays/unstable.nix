@@ -31,9 +31,6 @@
         jpexs
         ;
 
-      # tk-wayland needs Tcl 9.1, and LOOT 0.29 needs libloot 0.29.
-      tcl-9_1 = fromUnstable final.callPackage "development/interpreters/tcl/9.1.nix";
-      libloot = fromUnstable final.callPackage "by-name/li/libloot/package.nix";
       pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
         (pyFinal: _: {
           idapro = fromUnstable pyFinal.callPackage "development/python-modules/idapro";

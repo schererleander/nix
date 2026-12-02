@@ -21,7 +21,6 @@
         packages = with pkgs; [
           chatgpt
           hytale-launcher
-          loot
           renderdoc
         ];
       };
