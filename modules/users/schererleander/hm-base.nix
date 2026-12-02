@@ -28,7 +28,6 @@
           obsidian
           jetbrains.datagrip
           jetbrains.idea
-          jetbrains.clion
           jetbrains.webstorm
         ];
       };
