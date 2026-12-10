@@ -7,9 +7,13 @@
     {
       networking.hostName = "adam";
       boot = {
-        kernelPackages = pkgs.linuxPackages_latest;
+        # 6.18 LTS: RX 9070 XT fails to resume on 7.x (drm/amd#6178)
+        kernelPackages = pkgs.linuxPackages_6_18;
         kernelParams = [ "amd_pstate=active" ];
-        kernelModules = [ "amdgpu" ];
+        kernelModules = [
+          "amdgpu"
+          "ntsync"
+        ];
         loader = {
           timeout = 0;
           systemd-boot.enable = pkgs.lib.mkForce false;
