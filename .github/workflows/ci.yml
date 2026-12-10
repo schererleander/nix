@@ -1,18 +1,37 @@
 name: CI
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Started by update-flake-lock for its own pull requests.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: DeterminateSystems/nix-installer-action@main
-      - uses: DeterminateSystems/magic-nix-cache-action@main
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      - uses: DeterminateSystems/magic-nix-cache-action@84c0677f58dcedf3b91f8223ce36a9ea5b3c84b7 # v15
+      - name: Lint
+        run: nix build --no-link --print-build-logs .#checks.x86_64-linux.lint
       - name: Evaluate all supported systems
         run: nix flake check --all-systems --no-build
+      # flake check does not fully evaluate system and home configurations.
+      - name: Evaluate NixOS, Darwin and Home Manager configurations
+        run: |
+          for attr in \
+            nixosConfigurations.adam.config.system.build.toplevel \
+            nixosConfigurations.sachiel.config.system.build.toplevel \
+            darwinConfigurations.lilith.system \
+            'homeConfigurations."schererleander@adam".activationPackage' \
+            'homeConfigurations."schererleander@lilith".activationPackage'
+          do
+            echo "Evaluating $attr"
+            nix eval --raw ".#$attr.drvPath" > /dev/null
+          done
       - name: Build packages and run checks for the runner platform
         run: nix flake check --max-jobs 2 --cores 2 --print-build-logs
-      - name: Evaluate Home Manager and Darwin configurations
-        run: |
-          nix eval --raw '.#homeConfigurations."schererleander@adam".activationPackage.drvPath' > /dev/null
-          nix eval --raw '.#homeConfigurations."schererleander@lilith".activationPackage.drvPath' > /dev/null
-          nix eval --raw '.#darwinConfigurations.lilith.system.drvPath' > /dev/null

@@ -1,0 +1,2 @@
+# Modules group options by topic, so repeated top-level keys are intentional.
+disabled = ["repeated_keys"]
