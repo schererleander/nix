@@ -50,6 +50,12 @@
 
           ${pkgs.jq}/bin/jq -r '.[].name' "$API_DATA" > "$REPO_NAMES"
 
+          # An empty list would delete every mirror below.
+          if [ ! -s "$REPO_NAMES" ]; then
+            echo "GitHub returned no repositories; keeping existing mirrors" >&2
+            exit 1
+          fi
+
           ${pkgs.jq}/bin/jq -r '
             .[]
             | [
