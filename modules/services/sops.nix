@@ -1,7 +1,10 @@
 { inputs, ... }:
 let
   sops = {
-    defaultSopsFile = inputs.self + /secrets/secrets.yaml;
+    defaultSopsFile = builtins.path {
+      path = ../../secrets/secrets.yaml;
+      name = "secrets.yaml";
+    };
     age.keyFile = "/etc/sops/age_key";
   };
 in
