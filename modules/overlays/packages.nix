@@ -13,23 +13,10 @@ in
     // {
       pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
         (
-          pythonFinal: pythonPrev:
+          pythonFinal: _:
           prev.lib.packagesFromDirectoryRecursive {
             inherit (pythonFinal) callPackage;
             directory = pythonModules;
-          }
-          // {
-            sse-starlette = pythonPrev.sse-starlette.overrideAttrs (
-              old:
-              prev.lib.optionalAttrs (old.version == "3.2.0") {
-                # Check that the stream started and disconnected without
-                # requiring the fourth event just before the timeout.
-                postPatch = (old.postPatch or "") + ''
-                  substituteInPlace tests/test_sse.py \
-                    --replace-fail "chunk: b'data: 4" "chunk: b'data: 1"
-                '';
-              }
-            );
           }
         )
       ];

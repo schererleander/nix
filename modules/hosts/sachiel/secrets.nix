@@ -33,10 +33,6 @@
           group = "nextcloud";
           mode = "0400";
         };
-        "nextcloud-admin-pass" = {
-          owner = "root";
-          mode = "0600";
-        };
         "borg_git_repo" = {
           owner = "root";
           mode = "0600";

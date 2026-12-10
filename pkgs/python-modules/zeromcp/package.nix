@@ -4,7 +4,7 @@
   fetchPypi,
   hatchling,
   pytestCheckHook,
-  mcp,
+  mcp_1,
   requests,
 }:
 
@@ -22,7 +22,8 @@ buildPythonPackage (finalAttrs: {
   pythonImportsCheck = [ "zeromcp" ];
   nativeCheckInputs = [
     pytestCheckHook
-    mcp
+    # The tests use the mcp 1.x client API.
+    mcp_1
     requests
   ];
 

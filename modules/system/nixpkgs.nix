@@ -2,7 +2,6 @@
 let
   nixpkgs = {
     overlays = with inputs.self.overlays; [
-      unstable
       packages
     ];
     config = {

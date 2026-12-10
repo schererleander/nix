@@ -8,13 +8,20 @@
 let
   pythonPackages = python312Packages;
 
-  # Stable RenderDoc builds bindings for Python 3.12, but does not install them.
-  # The server must run on the interpreter that built the extension module.
-  renderdocWithPython = (renderdoc.override { inherit python312Packages; }).overrideAttrs (old: {
-    postInstall = (old.postInstall or "") + ''
-      install -Dm755 lib/renderdoc.so $out/lib/renderdoc.so
-    '';
-  });
+  # Nixpkgs disables RenderDoc's Python bindings (NixOS/nixpkgs#525939) and
+  # never installs them. The server must run on the interpreter that built
+  # the extension module.
+  renderdocWithPython =
+    (renderdoc.override { python3 = pythonPackages.python; }).overrideAttrs
+      (old: {
+        buildInputs = (old.buildInputs or [ ]) ++ [ pythonPackages.python ];
+        cmakeFlags = (lib.remove (lib.cmakeBool "ENABLE_PYRENDERDOC" false) old.cmakeFlags) ++ [
+          (lib.cmakeBool "ENABLE_PYRENDERDOC" true)
+        ];
+        postInstall = (old.postInstall or "") + ''
+          install -Dm755 lib/renderdoc.so $out/lib/renderdoc.so
+        '';
+      });
 in
 pythonPackages.buildPythonApplication {
   pname = "renderdoc-mcp";
@@ -31,7 +38,8 @@ pythonPackages.buildPythonApplication {
 
   build-system = [ pythonPackages.hatchling ];
 
-  dependencies = [ pythonPackages.mcp ];
+  # Uses FastMCP from mcp.server, which mcp 2 removed.
+  dependencies = [ pythonPackages.mcp_1 ];
 
   patches = [ ./accurate-buffer-inspection.patch ];
 

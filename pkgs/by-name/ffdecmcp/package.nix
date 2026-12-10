@@ -1,6 +1,6 @@
 {
   lib,
-  python3Packages,
+  python3,
   fetchPypi,
   writableTmpDirAsHomeHook,
   jre,
@@ -8,6 +8,13 @@
 }:
 let
   jar = "${jpexs}/share/ffdec/ffdec.jar";
+
+  # FastMCP 3.4.7 is marked broken against mcp >= 2.
+  python = python3.override {
+    self = python;
+    packageOverrides = _: prev: { mcp = prev.mcp_1; };
+  };
+  python3Packages = python.pkgs;
 in
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "ffdecmcp";

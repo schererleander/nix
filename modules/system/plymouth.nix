@@ -3,8 +3,6 @@
     { pkgs, ... }:
     {
       boot = {
-        # Show password prompt for encrypted root
-        initrd.systemd.enable = true;
         kernelParams = [ "quiet" ];
         loader.systemd-boot.consoleMode = "max";
         plymouth = {

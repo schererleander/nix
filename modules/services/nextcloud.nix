@@ -17,8 +17,6 @@
         maxUploadSize = "16G";
         config = {
           dbtype = "mysql";
-          adminuser = "schererleander";
-          adminpassFile = config.sops.secrets."nextcloud-admin-pass".path;
         };
         secretFile = config.sops.secrets."nextcloud-secrets".path;
         settings = {

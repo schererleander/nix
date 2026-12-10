@@ -9,7 +9,7 @@
 }:
 let
   # Version and checksum: https://launcher.hytale.com/version/release/launcher.json
-  version = "2026.11.16-1726018";
+  version = "2026.12.03-bbec887";
 
   icon = fetchurl {
     url = "https://hytale.com/images/favicon.png";
@@ -22,7 +22,7 @@ let
 
     src = fetchurl {
       url = "https://launcher.hytale.com/builds/release/linux/amd64/hytale-launcher-${version}.zip";
-      hash = "sha256-JDQeUKnj7jf/z2iUO7kk3I0K8YBx+j/eVdJ1WprdVP4=";
+      hash = "sha256-OKUDciNlI/EMmYgwWbaOxDO+zBUuj32/FKzQtptRPaQ=";
     };
 
     strictDeps = true;
