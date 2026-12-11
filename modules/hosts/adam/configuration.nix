@@ -47,6 +47,8 @@
 
       environment.systemPackages = [
         pkgs.ida-pro
+        pkgs.longshot
+        pkgs.fsr4-vk
         pkgs.sbctl
       ];
 
