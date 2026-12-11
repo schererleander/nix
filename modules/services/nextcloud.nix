@@ -6,6 +6,9 @@
       pkgs,
       ...
     }:
+    let
+      logFile = "${config.services.nextcloud.datadir}/data/nextcloud.log";
+    in
     {
       services.nextcloud = {
         enable = true;
@@ -24,14 +27,15 @@
           default_phone_region = "de";
           overwriteProtocol = "https";
           logtimezone = config.time.timeZone;
-          log_type = "syslog";
+          log_type = "file";
+          logfile = logFile;
           mail_smtpmode = "null";
         };
         phpOptions = {
           "opcache.interned_strings_buffer" = "32";
           memory_limit = lib.mkForce "512M";
         };
-        # Reduce memory usage using Nextcloud's PHP-FPM pool options.
+        # Reduce memory usage
         poolSettings = {
           "pm" = "ondemand";
           "pm.max_children" = "3";
@@ -49,7 +53,12 @@
         max_connections = "20";
         table_open_cache = "32";
         performance_schema = "OFF";
+        innodb_log_file_size = "256M";
+        slow_query_log = 1;
+        long_query_time = 2;
       };
+
+      systemd.tmpfiles.rules = [ "f ${logFile} 0640 nextcloud nextcloud -" ];
 
       services.nginx.virtualHosts.${config.services.nextcloud.hostName} = {
         forceSSL = true;
@@ -98,17 +107,21 @@
 
           ${pkgs.coreutils}/bin/install -d -m 0750 -o root -g root /var/lib/backup/nextcloud/db
 
+          # Freeze files and database until the archive is written.
           ${lib.getExe config.services.nextcloud.occ} maintenance:mode --on
 
-          # Make a consistent database dump without locking the site.
           ${pkgs.mariadb.client}/bin/mariadb-dump --single-transaction --quick --lock-tables=false --databases nextcloud \
             | ${pkgs.gzip}/bin/gzip -c > "/var/lib/backup/nextcloud/db/nextcloud-$(date +%F-%H%M%S).sql.gz"
 
           # Delete local dump files older than 14 days.
           ${pkgs.findutils}/bin/find /var/lib/backup/nextcloud/db -type f -name "*.sql.gz" -mtime +14 -delete || true
         '';
+        # Prune and compact do not need the site offline.
+        postCreate = ''
+          ${lib.getExe config.services.nextcloud.occ} maintenance:mode --off
+        '';
+        # Runs on every exit, so a failed dump or upload never leaves the site offline.
         postHook = ''
-          set -euo pipefail
           ${lib.getExe config.services.nextcloud.occ} maintenance:mode --off || true
         '';
       };
@@ -119,8 +132,8 @@
         jails.nextcloud = {
           enabled = true;
           settings = {
-            backend = "systemd";
-            journalmatch = "SYSLOG_IDENTIFIER=Nextcloud";
+            backend = "auto";
+            logpath = logFile;
             port = 443;
             protocol = "tcp,udp";
             filter = "nextcloud";
@@ -130,7 +143,6 @@
         };
       };
 
-      # Adapted failregex for syslogs
       environment.etc."fail2ban/filter.d/nextcloud.local".text = lib.mkDefault (
         lib.mkAfter ''
           [Definition]
