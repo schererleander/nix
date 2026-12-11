@@ -7,11 +7,11 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "claude-desktop";
-  version = "4.16336.0";
+  version = "19.9903.1";
 
   src = fetchurl {
-    url = "https://downloads.claude.ai/releases/darwin/universal/${finalAttrs.version}/Claude-61c5bb50afdeb36ef1152e82f33cdb2f46fccdee.zip";
-    hash = "sha256-N0DAW0uCRW5L1g7p+v8Tx2QPEBp2g3Fbl3MzsoPw7s0=";
+    url = "https://downloads.claude.ai/releases/darwin/universal/${finalAttrs.version}/Claude-f254c3e77c997354f53c20415f7be138de1bcb8e.zip";
+    hash = "sha256-FpqmU/No8/eMpwLU139CGjaPYU1bLGyq7s+iZRxm9G4=";
   };
 
   strictDeps = true;

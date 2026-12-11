@@ -11,13 +11,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "ida-nexus";
-  version = "0.14.2";
+  version = "0.14.4";
   pyproject = true;
 
   src = fetchPypi {
     pname = "ida_nexus";
     inherit (finalAttrs) version;
-    hash = "sha256-k6ldYomIT9TO839WBUvROWbXinic14C+7CFmhFhheeY=";
+    hash = "sha256-JNx6Gk8+qwT3rjYzP/t38dmQOKEnmtUmR19S/g4q4lk=";
   };
 
   build-system = [ hatchling ];
