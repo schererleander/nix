@@ -130,7 +130,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     makeWrapper
   ];
 
-  env.SHADERC_LIB_DIR = "${lib.getOutput "static" shaderc}/lib";
+  buildInputs = [ shaderc ];
+
+  # combined static lib from nixpkgs nests libSPIRV-Tools-opt.a, misses glslang
+  env.SHADERC_LIB_DIR = "${lib.getLib shaderc}/lib";
 
   buildType = "dist";
   cargoBuildFlags = [
