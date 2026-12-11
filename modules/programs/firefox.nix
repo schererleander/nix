@@ -59,8 +59,8 @@
 
         profiles.default = {
           settings = {
-            # HDR on Linux/Wayland.
-            "gfx.color_management.hdr" = true;
+            # Avoid the Wayland HDR crash tracked in Mozilla bug 2089494.
+            "gfx.color_management.hdr" = false;
 
             # Disable fullscreen notification.
             "full-screen-api.warning.timeout" = 0;
@@ -91,12 +91,10 @@
             force = true;
 
             settings."uBlock0@raymondhill.net".settings = {
-              UserMessaging = {
-                cloudStorageEnabled = false;
-                contextMenuEnabled = false;
-              };
+              cloudStorageEnabled = false;
+              contextMenuEnabled = false;
 
-              userFilters = ''
+              user-filters = ''
                 ||accounts.google.com/gsi/*
               '';
             };
