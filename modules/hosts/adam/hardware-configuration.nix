@@ -15,9 +15,7 @@
         "usbhid"
         "sd_mod"
       ];
-      boot.initrd.kernelModules = [ ];
       boot.kernelModules = [ "kvm-amd" ];
-      boot.extraModulePackages = [ ];
       boot.extraModprobeConfig = ''
         options mt7921e disable_aspm=1
       '';
@@ -52,7 +50,6 @@
         { device = "/dev/mapper/luks-c8c2ebcd-5e0d-4523-8cf6-b7fdf67c14a4"; }
       ];
 
-      nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
       hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
     };
 

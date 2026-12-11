@@ -48,8 +48,6 @@
 
       environment.systemPackages = with pkgs; [
         git
-        gnutar
-        gzip
         zoxide
         neovim
         htop

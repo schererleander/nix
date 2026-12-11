@@ -42,7 +42,6 @@
           "networkmanager"
           "video"
           "input"
-          "fuse"
         ];
       };
 

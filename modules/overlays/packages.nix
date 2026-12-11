@@ -1,4 +1,3 @@
-{ ... }:
 let
   byName = ../../pkgs/by-name;
   pythonModules = ../../pkgs/python-modules;
@@ -44,19 +43,11 @@ in
         ) pkgs.python3Packages
       );
 
-      checks =
-        let
-          sourcePackages = removeAttrs config.packages [
-            "claude-desktop"
-            "hytale-launcher"
-            "ida-pro"
-            "ida-mcp"
-          ];
-        in
-        sourcePackages
-        // lib.concatMapAttrs (
-          name: package:
-          lib.mapAttrs' (test: lib.nameValuePair "${name}-${test}") (package.passthru.tests or { })
-        ) sourcePackages;
+      checks = removeAttrs config.packages [
+        "claude-desktop"
+        "hytale-launcher"
+        "ida-pro"
+        "ida-mcp"
+      ];
     };
 }

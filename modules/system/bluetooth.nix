@@ -9,9 +9,6 @@
           FastConnectable = true;
           Privacy = "device";
         };
-        Policy = {
-          AutoEnable = true;
-        };
       };
     };
   };

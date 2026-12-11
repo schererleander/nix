@@ -12,8 +12,6 @@
         };
 
         certs."schererleander.de" = {
-          domain = "schererleander.de";
-
           extraDomainNames = [
             "*.schererleander.de"
           ];

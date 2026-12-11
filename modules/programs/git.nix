@@ -1,13 +1,8 @@
 {
-  flake.modules.nixos.git =
-    { pkgs, ... }:
-    {
-      programs.git = {
-        enable = true;
-        lfs.enable = true;
-        package = pkgs.git;
-      };
-    };
+  flake.modules.nixos.git.programs.git = {
+    enable = true;
+    lfs.enable = true;
+  };
 
   flake.modules.homeManager.git = {
     programs.git = {

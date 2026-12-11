@@ -8,8 +8,6 @@
     {
       programs.firefox = {
         enable = true;
-        package = pkgs.firefox;
-
         policies = {
           DisableTelemetry = true;
           DisableFirefoxStudies = true;
@@ -59,25 +57,19 @@
 
         profiles.default = {
           settings = {
-            # Avoid the Wayland HDR crash tracked in Mozilla bug 2089494.
+            # wayland hdr crash, mozilla bug 2089494
             "gfx.color_management.hdr" = false;
 
-            # Disable fullscreen notification.
             "full-screen-api.warning.timeout" = 0;
 
-            # Disable automatic translation popup.
             "browser.translations.automaticallyPopup" = false;
 
-            # Automatically enable declaratively installed extensions.
             "extensions.autoDisableScopes" = 0;
 
-            # Disable Ctrl-Tab recently-used sorting/preview behaviour.
             "browser.ctrlTab.sortByRecentlyUsed" = false;
 
-            # Do not open the downloads panel when a download completes.
             "browser.download.alwaysOpenPanel" = false;
 
-            # Disable Firefox View.
             "browser.tabs.firefox-view" = false;
           };
 

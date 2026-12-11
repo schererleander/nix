@@ -5,7 +5,6 @@
       programs.neovim = {
         defaultEditor = true;
         enable = true;
-        package = pkgs.neovim-unwrapped;
         extraPackages = with pkgs; [
           tree-sitter
           git
@@ -22,33 +21,31 @@
           telescope-nvim
           fidget-nvim
           plenary-nvim
-          (nvim-treesitter.withPlugins (
-            parsers: with parsers; [
-              bash
-              c
-              cpp
-              css
-              go
-              html
-              javascript
-              json
-              latex
-              lua
-              markdown
-              markdown_inline
-              nix
-              python
-              regex
-              rust
-              toml
-              tsx
-              typescript
-              typst
-              vim
-              vimdoc
-              yaml
-            ]
-          ))
+          (nvim-treesitter.withPlugins (parsers: [
+            parsers.bash
+            parsers.c
+            parsers.cpp
+            parsers.css
+            parsers.go
+            parsers.html
+            parsers.javascript
+            parsers.json
+            parsers.latex
+            parsers.lua
+            parsers.markdown
+            parsers.markdown_inline
+            parsers.nix
+            parsers.python
+            parsers.regex
+            parsers.rust
+            parsers.toml
+            parsers.tsx
+            parsers.typescript
+            parsers.typst
+            parsers.vim
+            parsers.vimdoc
+            parsers.yaml
+          ]))
           nvim-treesitter-textobjects
           nvim-lspconfig
           nvim-cmp

@@ -39,8 +39,6 @@ let
       runHook postUnpack
     '';
 
-    dontConfigure = true;
-    dontBuild = true;
     dontStrip = true;
     dontPatchELF = true;
 

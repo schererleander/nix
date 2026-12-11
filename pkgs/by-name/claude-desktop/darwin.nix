@@ -18,8 +18,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   nativeBuildInputs = [ unzip ];
   sourceRoot = ".";
 
-  # Preserve the signed bundle and its Electron runtime.
-  dontBuild = true;
+  # keep signed bundle intact
   dontFixup = true;
 
   installPhase = ''

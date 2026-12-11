@@ -17,14 +17,9 @@
         ];
 
         fontconfig = {
-          enable = true;
-          antialias = true;
           hinting = {
             enable = false;
             style = "none";
-          };
-          subpixel = {
-            rgba = "none";
           };
           useEmbeddedBitmaps = false;
         };

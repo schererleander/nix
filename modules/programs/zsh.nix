@@ -2,17 +2,13 @@
   flake.modules.homeManager.zsh =
     { pkgs, ... }:
     {
-      programs.zoxide = {
-        enable = true;
-        enableZshIntegration = true;
-      };
+      programs.zoxide.enable = true;
 
       home.sessionVariables.MANPAGER = "nvim +Man!";
 
       programs.zsh = {
         autocd = true;
         enable = true;
-        enableCompletion = true;
         autosuggestion.enable = true;
         syntaxHighlighting.enable = true;
         plugins = [

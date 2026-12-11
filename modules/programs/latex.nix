@@ -6,14 +6,12 @@
     }:
     {
       home.packages = with pkgs; [
-        (texliveSmall.withPackages (
-          tpkgs: with tpkgs; [
-            collection-basic
-            collection-latex
-            collection-latexrecommended
-            biblatex
-          ]
-        ))
+        (texliveSmall.withPackages (tpkgs: [
+          tpkgs.collection-basic
+          tpkgs.collection-latex
+          tpkgs.collection-latexrecommended
+          tpkgs.biblatex
+        ]))
         biber
       ];
 

@@ -1,11 +1,3 @@
 {
-  flake.modules.nixos.wooting =
-    {
-      pkgs,
-      ...
-    }:
-    {
-      services.udev.packages = [ pkgs.wooting-udev-rules ];
-      environment.systemPackages = [ pkgs.wootility ];
-    };
+  flake.modules.nixos.wooting.hardware.wooting.enable = true;
 }

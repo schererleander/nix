@@ -37,8 +37,7 @@ let
     strictDeps = true;
     nativeBuildInputs = [ dpkg ];
 
-    # Preserve the bundled Electron runtime, native modules, and VM images.
-    dontBuild = true;
+    # keep bundled electron and vm images as is
     dontFixup = true;
 
     installPhase = ''
