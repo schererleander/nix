@@ -15,7 +15,6 @@
         spotify
         discord
         latex
-        codex
         claude-code
       ];
 
@@ -29,6 +28,8 @@
           jetbrains.datagrip
           jetbrains.idea
           jetbrains.webstorm
+          claude-desktop
+          element-desktop
         ];
       };
     };

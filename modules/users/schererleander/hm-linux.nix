@@ -19,9 +19,9 @@
       home = {
         homeDirectory = "/home/schererleander";
         packages = with pkgs; [
-          chatgpt
           hytale-launcher
           renderdoc
+          jdk25
         ];
       };
     };

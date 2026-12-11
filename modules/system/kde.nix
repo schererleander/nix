@@ -14,6 +14,10 @@
       environment.plasma6.excludePackages = with pkgs.kdePackages; [
         kate
         discover
+        kontact
+        ktnef
+        kmail
+        merkuro
       ];
 
       environment.variables = {

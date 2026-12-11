@@ -33,6 +33,9 @@
         casks = [
           "mullvad-vpn"
           "nextcloud"
+          "zulu@21"
+          "zulu@25"
+          "zulu@26"
         ];
         greedyCasks = true;
         masApps = {
