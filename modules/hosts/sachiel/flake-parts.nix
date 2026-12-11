@@ -4,6 +4,7 @@
     specialArgs = { inherit inputs; };
     modules = with inputs.self.modules.nixos; [
       nixpkgs
+      nix
       sachiel
       nebula-lighthouse
       openssh

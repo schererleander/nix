@@ -23,6 +23,14 @@
 
       time.timeZone = "UTC";
 
+      # Follows main, after the nightly backups. Kernel updates need a manual reboot.
+      system.autoUpgrade = {
+        enable = true;
+        flake = "github:schererleander/nix";
+        dates = "Mon 04:30";
+        allowReboot = false;
+      };
+
       users.users.root.hashedPassword = "!";
       users.mutableUsers = false;
       users.users.administrator = {

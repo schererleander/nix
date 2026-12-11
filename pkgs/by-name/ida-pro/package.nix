@@ -52,7 +52,7 @@ let
     hash = "sha256-uWlXkMk6POqigvbhzcvlhHHsUy4wQRiAPnUQocfpw2Q=";
   };
 in
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "ida-pro";
   version = "9.4.260714";
 
@@ -161,7 +161,14 @@ stdenv.mkDerivation {
     runHook postInstall
   '';
 
-  passthru.python = python;
+  passthru = {
+    inherit python;
+    manualSources = [
+      finalAttrs.src
+      libida
+      libida32
+    ];
+  };
 
   meta = {
     description = "Interactive disassembler and debugger";
@@ -171,4 +178,4 @@ stdenv.mkDerivation {
     platforms = [ "x86_64-linux" ];
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
   };
-}
+})

@@ -52,10 +52,8 @@
         pkgs.sbctl
       ];
 
-      nix.settings.experimental-features = [
-        "nix-command"
-        "flakes"
-      ];
+      # Garbage collection must not delete installers that cannot be downloaded again.
+      system.extraDependencies = pkgs.ida-pro.manualSources;
 
       hardware.enableRedistributableFirmware = true;
 

@@ -9,6 +9,7 @@
     system = "aarch64-darwin";
     modules = with inputs.self.modules.darwin; [
       nixpkgs
+      nix
       lilith
       dns
       home-manager
