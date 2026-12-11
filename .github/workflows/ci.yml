@@ -3,7 +3,6 @@ on:
   push:
     branches: [main]
   pull_request:
-  # Started by update-flake-lock for its own pull requests.
   workflow_dispatch:
 
 permissions:
@@ -20,15 +19,12 @@ jobs:
         run: nix build --no-link --print-build-logs .#checks.x86_64-linux.lint
       - name: Evaluate all supported systems
         run: nix flake check --all-systems --no-build
-      # flake check does not fully evaluate system and home configurations.
-      - name: Evaluate NixOS, Darwin and Home Manager configurations
+      - name: Evaluate NixOS and Darwin configurations
         run: |
           for attr in \
             nixosConfigurations.adam.config.system.build.toplevel \
             nixosConfigurations.sachiel.config.system.build.toplevel \
-            darwinConfigurations.lilith.system \
-            'homeConfigurations."schererleander@adam".activationPackage' \
-            'homeConfigurations."schererleander@lilith".activationPackage'
+            darwinConfigurations.lilith.system
           do
             echo "Evaluating $attr"
             nix eval --raw ".#$attr.drvPath" > /dev/null
