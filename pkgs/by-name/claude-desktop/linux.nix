@@ -12,17 +12,17 @@ let
   sources = {
     x86_64-linux = {
       arch = "amd64";
-      hash = "sha256-uWIIsgfkULdA99vjBPYHf+2A5/PTfd1UWZHE6CAVZM8=";
+      hash = "sha256-3kJgefRGIEh9FZs2jTEp69a9iNl1bvnc60EEiW27uPQ=";
     };
     aarch64-linux = {
       arch = "arm64";
-      hash = "sha256-/mzYpw+WuW605rZHMAz67mqv9M4TOg+74Rws23dfWmo=";
+      hash = "sha256-MeNoLxyaXsLrjymcDqLDZ4fHUi8QZ5oNf441SrtOIV8=";
     };
   };
 
   unwrapped = stdenvNoCC.mkDerivation (finalAttrs: {
     pname = "claude-desktop-unwrapped";
-    version = "5.11492.5";
+    version = "18.57950.2";
 
     src =
       let
@@ -46,6 +46,7 @@ let
       mkdir -p "$out/lib" "$out/share"
       cp -a usr/lib/claude-desktop "$out/lib/"
       cp -a usr/share/applications usr/share/icons "$out/share/"
+      install -Dm644 -t "$out/share/mime/packages" usr/lib/claude-desktop/resources/linux-mime/com.anthropic.Claude.xml
       runHook postInstall
     '';
 
@@ -85,10 +86,12 @@ buildFHSEnv {
     p.gsettings-desktop-schemas
     p.gtk3
     p.libayatana-appindicator
+    p.libcap_ng
     p.libdrm
     p.libgbm
     p.libGL
     p.libnotify
+    p.libseccomp
     p.libsecret
     p.libuuid
     p.libx11
