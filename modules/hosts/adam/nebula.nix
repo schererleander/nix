@@ -10,13 +10,22 @@
       listen.port = 4242;
       tun.device = "nebula-mesh";
       firewall = {
-        inbound = [
-          {
-            port = "any";
-            proto = "any";
-            host = "any";
-          }
-        ];
+        inbound =
+          map
+            (cidr: {
+              port = "any";
+              proto = "any";
+              inherit cidr;
+            })
+            [
+              "10.42.42.2/31"
+              "10.42.42.4/30"
+              "10.42.42.8/29"
+              "10.42.42.16/28"
+              "10.42.42.32/27"
+              "10.42.42.64/26"
+              "10.42.42.128/25"
+            ];
         outbound = [
           {
             port = "any";

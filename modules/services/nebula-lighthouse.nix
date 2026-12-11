@@ -16,13 +16,7 @@
             host = "any";
           }
         ];
-        outbound = [
-          {
-            port = "any";
-            proto = "any";
-            host = "any";
-          }
-        ];
+        outbound = [ ];
       };
       settings.punchy.punch = true;
     };

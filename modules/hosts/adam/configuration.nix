@@ -1,6 +1,7 @@
 {
   flake.modules.nixos.adam =
     {
+      lib,
       pkgs,
       ...
     }:
@@ -16,7 +17,7 @@
         ];
         loader = {
           timeout = 0;
-          systemd-boot.enable = pkgs.lib.mkForce false;
+          systemd-boot.enable = lib.mkForce false;
           efi.canTouchEfiVariables = true;
         };
         lanzaboote = {

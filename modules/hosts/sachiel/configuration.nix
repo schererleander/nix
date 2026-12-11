@@ -1,6 +1,7 @@
 {
   flake.modules.nixos.sachiel =
     {
+      config,
       pkgs,
       ...
     }:
@@ -8,6 +9,8 @@
       boot.tmp.cleanOnBoot = true;
       boot.loader.grub.configurationLimit = 2;
       zramSwap.enable = true;
+
+      services.openssh.ports = [ 8693 ];
 
       swapDevices = [
         {
@@ -35,7 +38,7 @@
       users.mutableUsers = false;
       users.users.administrator = {
         isNormalUser = true;
-        hashedPassword = "$6$KBblJguEyfEmuWnU$Xf0QqPVacA2qvnzZRpnSE2cmh0kNnMgtVhCrMEDI76buNzuzkuDY6EnO7jPjQlEnoczx6ZPAl2pK.SxezbVa..";
+        hashedPasswordFile = config.sops.secrets.administrator_password.path;
         extraGroups = [ "wheel" ];
         openssh.authorizedKeys.keys = [
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPvlkqlvY4+0o7UIGnFnnRw0HeBq5v7wYJ3kY3teXxxl vps"

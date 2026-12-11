@@ -8,6 +8,22 @@ let
       host = "any";
     }
   ];
+  allowPeers =
+    map
+      (cidr: {
+        port = "any";
+        proto = "any";
+        inherit cidr;
+      })
+      [
+        "10.42.42.2/31"
+        "10.42.42.4/30"
+        "10.42.42.8/29"
+        "10.42.42.16/28"
+        "10.42.42.32/27"
+        "10.42.42.64/26"
+        "10.42.42.128/25"
+      ];
 in
 {
   flake.modules.darwin.lilith =
@@ -35,7 +51,7 @@ in
         };
         punchy.punch = true;
         firewall = {
-          inbound = allowMesh;
+          inbound = allowPeers;
           outbound = allowMesh;
         };
       };

@@ -36,11 +36,11 @@
 
           "about-filter" = "${pkgs.writeShellScript "cgit-about-filter" ''
             case "$1" in
-              *.md) 
-                ${pkgs.lowdown}/bin/lowdown -Thtml --html-no-skiphtml --html-no-escapehtml 
+              *.md)
+                ${pkgs.lowdown}/bin/lowdown -Thtml --html-no-skiphtml --html-no-escapehtml
                 ;;
-              *) 
-                ${pkgs.coreutils}/bin/cat 
+              *)
+                ${pkgs.coreutils}/bin/cat
                 ;;
             esac
           ''}";

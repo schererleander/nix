@@ -4,6 +4,7 @@
     {
       imports = [ inputs.self.modules.nixos.sops ];
       sops.secrets = {
+        administrator_password.neededForUsers = true;
         "borgbase_ssh_key" = {
           owner = "root";
           mode = "0600";
