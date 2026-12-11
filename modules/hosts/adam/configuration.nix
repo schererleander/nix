@@ -45,14 +45,8 @@
         ];
       };
 
-      environment.systemPackages = [
-        pkgs.ida-pro
-        pkgs.longshot
-        pkgs.fsr4-vk
-        pkgs.sbctl
-      ];
+      environment.systemPackages = [ pkgs.sbctl ];
 
-      # Garbage collection must not delete installers that cannot be downloaded again.
       system.extraDependencies = pkgs.ida-pro.manualSources;
 
       hardware.enableRedistributableFirmware = true;

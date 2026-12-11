@@ -20,6 +20,8 @@
         homeDirectory = "/home/schererleander";
         packages = with pkgs; [
           hytale-launcher
+          ida-pro
+          longshot
           renderdoc
           jdk25
         ];
