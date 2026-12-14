@@ -25,9 +25,9 @@
         stateVersion = "26.05";
         packages = with pkgs; [
           obsidian
-          jetbrains.datagrip
-          jetbrains.idea
-          jetbrains.webstorm
+          datagrip
+          intellij-idea
+          webstorm
           claude-desktop
           element-desktop
         ];
