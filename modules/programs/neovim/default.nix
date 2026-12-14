@@ -48,14 +48,6 @@
           ]))
           nvim-treesitter-textobjects
           nvim-lspconfig
-          nvim-cmp
-          cmp-nvim-lsp
-          cmp-buffer
-          cmp-path
-          cmp-cmdline
-          luasnip
-          cmp_luasnip
-          lspkind-nvim
           vim-tmux-navigator
         ];
 

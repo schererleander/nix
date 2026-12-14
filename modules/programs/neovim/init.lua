@@ -17,6 +17,9 @@ vim.o.winborder = "rounded"
 vim.o.clipboard = "unnamedplus"
 vim.o.autoread = true
 
+-- experimental, may move in 0.13
+require('vim._core.ui2').enable({})
+
 local map = vim.keymap.set
 map('n', '<leader>o', '<CMD>update<BAR>source %<CR>', { desc = 'Save & reload init.lua' })
 map('n', '<leader>lf', function()
@@ -108,67 +111,23 @@ map('n', '<leader>fg', builtin.live_grep, { desc = 'Telescope live grep' })
 map('n', '<leader>fb', builtin.buffers, { desc = 'Telescope buffers' })
 map('n', '<leader>fh', builtin.help_tags, { desc = 'Telescope help tags' })
 
+-- grn grr gri gra grt gO K are defaults
 map('n', 'gd', vim.lsp.buf.definition, { desc = 'Go to definition' })
 map('n', 'gD', vim.lsp.buf.declaration, { desc = 'Go to declaration' })
-map('n', 'gr', vim.lsp.buf.references, { desc = 'Go to references' })
-map('n', 'gi', vim.lsp.buf.implementation, { desc = 'Go to implementation' })
-map('n', 'K', vim.lsp.buf.hover, { desc = 'Hover documentation' })
-map('n', '<leader>rn', vim.lsp.buf.rename, { desc = 'Rename symbol' })
 
-local cmp = require("cmp")
-local ls = require("luasnip")
+vim.o.completeopt = "menuone,noselect,popup,fuzzy"
+vim.o.pumborder = "rounded"
+vim.o.autocomplete = true
 
-cmp.setup({
-  snippet = {
-    expand = function(args)
-      ls.lsp_expand(args.body)
-    end,
-  },
-  mapping = cmp.mapping.preset.insert({
-    ['<C-b>'] = cmp.mapping.scroll_docs(-4),
-    ['<C-f>'] = cmp.mapping.scroll_docs(4),
-    ['<C-Space>'] = cmp.mapping.complete(),
-    ['<C-e>'] = cmp.mapping.abort(),
-    ['<CR>'] = cmp.mapping.confirm({ select = true }),
-
-    ['<Tab>'] = cmp.mapping(function(fallback)
-      if cmp.visible() then
-        cmp.select_next_item()
-      elseif ls.expand_or_jumpable() then
-        ls.expand_or_jump()
-      else
-        fallback()
-      end
-    end, { 'i', 's' }),
-
-    ['<S-Tab>'] = cmp.mapping(function(fallback)
-      if cmp.visible() then
-        cmp.select_prev_item()
-      elseif ls.jumpable(-1) then
-        ls.jump(-1)
-      else
-        fallback()
-      end
-    end, { 'i', 's' }),
-  }),
-  sources = cmp.config.sources({
-    { name = 'nvim_lsp' },
-    { name = 'luasnip' },
-  }, {
-    { name = 'buffer' },
-  })
-})
-
-local cmp_autopairs = require('nvim-autopairs.completion.cmp')
-cmp.event:on(
-  'confirm_done',
-  cmp_autopairs.on_confirm_done()
-)
-
-local capabilities = require('cmp_nvim_lsp').default_capabilities()
-
-vim.lsp.config('*', {
-  capabilities = capabilities,
+-- lsp completion, snippets via vim.snippet
+vim.api.nvim_create_autocmd('LspAttach', {
+  group = vim.api.nvim_create_augroup('LspCompletion', { clear = true }),
+  callback = function(ev)
+    local client = vim.lsp.get_client_by_id(ev.data.client_id)
+    if client and client:supports_method('textDocument/completion') then
+      vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
+    end
+  end,
 })
 
 vim.lsp.config('nixd', {
@@ -213,6 +172,13 @@ vim.lsp.config('clangd', {
   }
 })
 
+-- pyright handles hover
+vim.lsp.config('ruff', {
+  on_attach = function(client)
+    client.server_capabilities.hoverProvider = false
+  end,
+})
+
 local servers = {
   'nixd',
   'lua_ls',
@@ -221,7 +187,17 @@ local servers = {
   'pyright',
   'tailwindcss',
   'rust_analyzer',
-  'ts_ls'
+  'ts_ls',
+  'texlab',
+  'tinymist',
+  'bashls',
+  'jsonls',
+  'cssls',
+  'html',
+  'yamlls',
+  'taplo',
+  'ruff',
+  'marksman',
 }
 
 for _, lsp in ipairs(servers) do
