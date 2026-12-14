@@ -56,6 +56,7 @@
           luasnip
           cmp_luasnip
           lspkind-nvim
+          vim-tmux-navigator
         ];
 
         extraConfig = ''

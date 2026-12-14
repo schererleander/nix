@@ -15,6 +15,7 @@ vim.o.ignorecase = true
 vim.o.smartcase = true
 vim.o.winborder = "rounded"
 vim.o.clipboard = "unnamedplus"
+vim.o.autoread = true
 
 local map = vim.keymap.set
 map('n', '<leader>o', '<CMD>update<BAR>source %<CR>', { desc = 'Save & reload init.lua' })
