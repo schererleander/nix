@@ -7,6 +7,7 @@
       nix
       sachiel
       nebula-lighthouse
+      netbird-server
       openssh
       nginx
       acme
