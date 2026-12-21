@@ -9,12 +9,7 @@
 }:
 let
   # Version and checksum: https://launcher.hytale.com/version/release/launcher.json
-  version = "2026.12.03-bbec887";
-
-  icon = fetchurl {
-    url = "https://hytale.com/images/favicon.png";
-    hash = "sha256-eniMb/wct+vjtzXF2z8Z1XPBmwabjV8RCDyd8J1QLT0=";
-  };
+  version = "2026.12.16-87a7459";
 
   launcher = stdenvNoCC.mkDerivation {
     pname = "hytale-launcher-unwrapped";
@@ -22,7 +17,7 @@ let
 
     src = fetchurl {
       url = "https://launcher.hytale.com/builds/release/linux/amd64/hytale-launcher-${version}.zip";
-      hash = "sha256-OKUDciNlI/EMmYgwWbaOxDO+zBUuj32/FKzQtptRPaQ=";
+      hash = "sha256-HKOWlBdm5Sh4VqSFFMeyliyHbXhGMsgjhQays6hIQVw=";
     };
 
     strictDeps = true;
@@ -56,7 +51,8 @@ let
     installPhase = ''
       runHook preInstall
       install -Dm755 hytale-launcher "$out/libexec/hytale-launcher"
-      install -Dm644 ${icon} \
+      # 16x16 favicon from hytale.com, kept here because its URL is unversioned
+      install -Dm644 ${./icon.png} \
         "$out/share/icons/hicolor/16x16/apps/hytale-launcher.png"
       mkdir -p "$out/share/hytale-launcher"
       sha256sum hytale-launcher | cut -d ' ' -f1 \
