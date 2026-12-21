@@ -12,15 +12,10 @@
 
         exec ${pkgs.winetricks}/bin/winetricks "$@"
       '';
-
-      q4wineFixed = pkgs.q4wine.override {
-        inherit wine;
-      };
     in
     {
       home.packages = [
         wine
-        q4wineFixed
         winetricksFixed
 
         pkgs.unzip
