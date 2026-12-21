@@ -6,7 +6,6 @@
         acceptTerms = true;
 
         defaults = {
-          email = "";
           server = "https://acme.ionos.com/directory";
           environmentFile = config.sops.secrets."ionos-acme-env".path;
         };
