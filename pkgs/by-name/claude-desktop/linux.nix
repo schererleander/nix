@@ -3,6 +3,8 @@
   buildFHSEnv,
   dpkg,
   fetchurl,
+  lib,
+  writeShellScriptBin,
   OVMF,
   version,
   meta,
@@ -57,6 +59,9 @@ let
 
   firmware = if hostPlatform.isAarch64 then "AAVMF" else "OVMF";
 
+  hostXdgOpen = writeShellScriptBin "xdg-open" ''
+    exec systemd-run --user --quiet --collect -- /run/current-system/sw/bin/xdg-open "$@"
+  '';
 in
 buildFHSEnv {
   pname = "claude-desktop";
@@ -115,6 +120,7 @@ buildFHSEnv {
     p.virtiofsd
     p.wayland
     p.xdg-utils
+    (lib.hiPrio hostXdgOpen)
     p.zlib
   ];
 
