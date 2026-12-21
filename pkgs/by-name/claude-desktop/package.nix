@@ -3,8 +3,8 @@
   stdenvNoCC,
   callPackage,
 }:
-# Darwin installs the signed app bundle; Linux wraps the Debian package in an FHS environment.
 callPackage (if stdenvNoCC.hostPlatform.isDarwin then ./darwin.nix else ./linux.nix) {
+  version = "19.39161.4";
   meta = {
     description = "Official Claude desktop application";
     homepage = "https://claude.com/download";

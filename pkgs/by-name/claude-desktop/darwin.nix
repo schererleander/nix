@@ -3,15 +3,16 @@
   stdenvNoCC,
   fetchurl,
   unzip,
+  version,
   meta,
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "claude-desktop";
-  version = "19.9903.1";
+  inherit version;
 
   src = fetchurl {
-    url = "https://downloads.claude.ai/releases/darwin/universal/${finalAttrs.version}/Claude-f254c3e77c997354f53c20415f7be138de1bcb8e.zip";
-    hash = "sha256-FpqmU/No8/eMpwLU139CGjaPYU1bLGyq7s+iZRxm9G4=";
+    url = "https://downloads.claude.ai/releases/darwin/universal/${finalAttrs.version}/Claude-bdcc341237f0c18e7a65968e2f60a781969860d6.zip";
+    hash = "sha256-jMmZONvR8kejvkujS18mSzPYZWoS5BJqDs+9f7RU3uI=";
   };
 
   strictDeps = true;

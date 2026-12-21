@@ -4,6 +4,7 @@
   dpkg,
   fetchurl,
   OVMF,
+  version,
   meta,
 }:
 let
@@ -12,17 +13,17 @@ let
   sources = {
     x86_64-linux = {
       arch = "amd64";
-      hash = "sha256-i2Fb7nNWBjZIq8yvjoITv9C+oJX1f7JUFdCrIHozOuM=";
+      hash = "sha256-3dYcEzza+8ewJabvAw7+ccL8mft4urOU80bbqKSmhqU=";
     };
     aarch64-linux = {
       arch = "arm64";
-      hash = "sha256-e/auSQwSL0HR7lp699TANeh8RO6+NGuquOGbwhUxlMA=";
+      hash = "sha256-+o6JkTPZ5SVx9f656JgvqSFRtgCUfVx+TuSbsLHUnPU=";
     };
   };
 
   unwrapped = stdenvNoCC.mkDerivation (finalAttrs: {
     pname = "claude-desktop-unwrapped";
-    version = "19.9903.1";
+    inherit version;
 
     src =
       let
@@ -55,13 +56,12 @@ let
   });
 
   firmware = if hostPlatform.isAarch64 then "AAVMF" else "OVMF";
+
 in
 buildFHSEnv {
   pname = "claude-desktop";
   inherit (unwrapped) version meta;
 
-  # Cowork uses absolute Debian paths for QEMU and firmware. The integrated
-  # terminal and downloaded tools also require a standard Linux filesystem.
   multiArch = false;
   targetPkgs = p: [
     p.alsa-lib
