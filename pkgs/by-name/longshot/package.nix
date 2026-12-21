@@ -122,6 +122,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   postPatch = ''
     substituteInPlace builder/crates/build-driver/src/sources.rs \
       --replace-fail '(tree == Some(root) && library.is_file())' 'library.is_file()'
+
+    # game links liblongshot_rs.a, which needs the shared libshaderc it was built against
+    substituteInPlace builder/crates/build-compile/src/lib.rs \
+      --replace-fail 'fn linux_cxx_runtime() -> [String; 3] {' 'fn linux_cxx_runtime() -> [String; 6] {' \
+      --replace-fail '["-Wl,--push-state,-Bstatic", "-lstdc++", "-Wl,--pop-state"].map(String::from)' \
+        '["-L${lib.getLib shaderc}/lib", "-Wl,-rpath,${lib.getLib shaderc}/lib", "-lshaderc_shared", "-Wl,--push-state,-Bstatic", "-lstdc++", "-Wl,--pop-state"].map(String::from)'
   '';
 
   nativeBuildInputs = [
