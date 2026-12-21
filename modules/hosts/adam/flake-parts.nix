@@ -18,6 +18,7 @@
       bluetooth
       wifi
       mullvad-vpn
+      netbird
       steam
       wooting
       sunshine

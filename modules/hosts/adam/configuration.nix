@@ -42,6 +42,7 @@
           "networkmanager"
           "video"
           "input"
+          "netbird"
         ];
       };
 
