@@ -1,6 +1,6 @@
 {
   flake.modules.nixos.kde =
-    { pkgs, ... }:
+    { pkgs, lib, ... }:
     {
       services.displayManager.sddm = {
         enable = true;
@@ -11,12 +11,14 @@
 
       security.pam.services.sddm.enableKwallet = true;
 
+      programs.kde-pim.enable = lib.mkForce false;
+
       environment.plasma6.excludePackages = with pkgs.kdePackages; [
         kate
-        discover
         kontact
-        ktnef
         kmail
+        ktnef
+        discover
         merkuro
       ];
 
