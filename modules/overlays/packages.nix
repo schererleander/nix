@@ -45,6 +45,7 @@ in
 
       checks = removeAttrs config.packages [
         "claude-desktop"
+        "eglantine"
         "hytale-launcher"
         "ida-pro"
         "ida-mcp"

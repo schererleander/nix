@@ -13,7 +13,6 @@
         wine
         mcp
         minecraft
-        emulators
       ];
 
       home = {
@@ -24,6 +23,12 @@
           longshot
           renderdoc
           jdk25
+          steam-rom-manager
+          pcsx2
+          # rpcs3
+          eden
+          eglantine
+          dusklight
         ];
       };
     };
